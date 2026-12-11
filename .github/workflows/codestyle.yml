@@ -62,12 +62,14 @@ jobs:
         env:
           # renovate: datasource=maven depName=io.nlopez.compose.rules:detekt
           DETEKT_COMPOSE_RULES_VERSION: 0.6.10
+          # renovate: datasource=maven depName=dev.detekt:detekt-cli
+          DETEKT_VERSION: 2.0.0-alpha.8
           RUNNER_TEMP: ${{ runner.temp }}
         run: |
           mkdir -p ${RUNNER_TEMP}/detekt-compose
           wget -O ${RUNNER_TEMP}/detekt-compose/detekt-compose.jar \
             "https://github.com/mrmans0n/compose-rules/releases/download/v${DETEKT_COMPOSE_RULES_VERSION}/detekt-compose-${DETEKT_COMPOSE_RULES_VERSION}-all.jar"
-          jbang -m dev.detekt.cli.Main dev.detekt:detekt-cli:2.0.0-alpha.7 \
+          jbang -m dev.detekt.cli.Main dev.detekt:detekt-cli:${DETEKT_VERSION} \
             -i '.' -c config/detekt/detekt.yml \
             -b config/detekt/baseline.xml -ex '**/resources/**,**/build/**' \
             -p ${RUNNER_TEMP}/detekt-compose/detekt-compose.jar \
