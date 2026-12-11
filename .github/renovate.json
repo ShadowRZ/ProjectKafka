@@ -11,8 +11,14 @@
   "hostRules": [
     {
       "matchHost": "https://repo.maven.apache.org/maven2/",
-      "concurrentRequestLimit": 5,
-      "maxRequestsPerSecond": 5,
+      "concurrentRequestLimit": 4,
+      "maxRequestsPerSecond": 4,
+      "timeout": 10000,
+    },
+    {
+      "matchHost": "https://repo1.maven.org/maven2/",
+      "concurrentRequestLimit": 4,
+      "maxRequestsPerSecond": 4,
       "timeout": 10000,
     },
   ],
